@@ -1,4 +1,5 @@
 import React from 'react';
+import { SearchIcon } from '../icons/SvgIcons';
 import { useWorkspaceStore } from '../../stores/useWorkspaceStore';
 
 export const GlobalSearch: React.FC = () => {
@@ -6,7 +7,9 @@ export const GlobalSearch: React.FC = () => {
 
   return (
     <div className="global-search-bar">
-      <span className="search-icon">🔍</span>
+      <span className="search-icon">
+        <SearchIcon size={14} color="#64748b" />
+      </span>
       <input
         type="text"
         className="global-search-input"

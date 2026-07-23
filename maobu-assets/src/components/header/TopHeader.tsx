@@ -1,6 +1,7 @@
 import React from 'react';
 import { GlobalSearch } from './GlobalSearch';
 import { HeaderTools } from './HeaderTools';
+import { BoxIcon } from '../icons/SvgIcons';
 import { useThemeStore } from '../../stores/useThemeStore';
 
 export const TopHeader: React.FC = () => {
@@ -10,7 +11,9 @@ export const TopHeader: React.FC = () => {
     <header className="app-header">
       <div className="header-left">
         <div className="app-title-group">
-          <div className="app-logo-icon">📦</div>
+          <div className="app-logo-icon">
+            <BoxIcon size={14} color="#ffffff" />
+          </div>
           <span className="app-title">3D 素材管理器</span>
           <span className="app-version">v1.0.0</span>
         </div>
@@ -28,12 +31,6 @@ export const TopHeader: React.FC = () => {
           onClick={toggleTheme}
         >
           {theme === 'dark' ? '☀️' : '🌙'}
-        </button>
-        <button className="header-tool-btn" title="软件设置">
-          ⚙
-        </button>
-        <button className="header-tool-btn" title="帮助中心">
-          ❓
         </button>
 
         <div className="window-controls">

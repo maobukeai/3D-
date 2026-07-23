@@ -1,6 +1,7 @@
 import React from 'react';
 import { ImageHDRIPreview } from '../viewports/ImageHDRIPreview';
 import { ImageCard } from './ImageCard';
+import { ImageIcon, FilterIcon, GridIcon } from '../icons/SvgIcons';
 import { useAssetStore } from '../../stores/useAssetStore';
 import { useWorkspaceStore } from '../../stores/useWorkspaceStore';
 
@@ -10,29 +11,25 @@ export const ImageColumn: React.FC = () => {
 
   return (
     <div className="workspace-column">
-      {/* 顶部标题栏 */}
       <div className="column-header">
         <div className="column-title">
-          <span>🖼</span>
+          <ImageIcon size={14} color="#8b5cf6" />
           <span>图片素材</span>
         </div>
         <div className="column-tools">
-          <button className="header-tool-btn" title="筛选">🌪</button>
-          <button className="header-tool-btn" title="视图">⊞</button>
-          <button className="header-tool-btn" title="更多">⋮</button>
+          <button className="header-tool-btn" title="筛选"><FilterIcon size={13} /></button>
+          <button className="header-tool-btn" title="视图"><GridIcon size={13} /></button>
         </div>
       </div>
 
-      {/* 上半部: 高清 HDRI 大图视口 */}
       <div className="column-viewport-container">
         <ImageHDRIPreview />
       </div>
 
-      {/* 下半部: 面包屑与 HDRI/图片卡片网格 */}
       <div className="column-grid-section">
         <div className="breadcrumb-bar">
           <div>
-            <span style={{ color: '#3b82f6' }}>图片素材</span> &gt; <span>HDRI</span>
+            <span style={{ color: '#8b5cf6' }}>图片素材</span> &gt; <span>HDRI</span>
           </div>
           <span>1,246 个项目</span>
         </div>

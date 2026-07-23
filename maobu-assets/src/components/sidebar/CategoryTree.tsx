@@ -1,4 +1,5 @@
 import React from 'react';
+import { BoxIcon, PaletteIcon, ImageIcon, FolderIcon } from '../icons/SvgIcons';
 import { useWorkspaceStore } from '../../stores/useWorkspaceStore';
 
 export const CategoryTree: React.FC = () => {
@@ -9,7 +10,7 @@ export const CategoryTree: React.FC = () => {
       id: 'model',
       name: '3D 模型',
       count: '6,432',
-      icon: '📦',
+      icon: <BoxIcon size={14} color="#3b82f6" />,
       children: [
         { name: '建筑', count: '1,246' },
         { name: '家具', count: '1,053' },
@@ -22,7 +23,7 @@ export const CategoryTree: React.FC = () => {
       id: 'material',
       name: '贴图材质',
       count: '8,653',
-      icon: '🎨',
+      icon: <PaletteIcon size={14} color="#10b981" />,
       children: [
         { name: 'PBR 材质', count: '3,254' },
         { name: '纹理贴图', count: '5,399' },
@@ -32,7 +33,7 @@ export const CategoryTree: React.FC = () => {
       id: 'image',
       name: '图片素材',
       count: '9,447',
-      icon: '🖼',
+      icon: <ImageIcon size={14} color="#8b5cf6" />,
       children: [
         { name: 'HDRI', count: '1,246' },
         { name: '场景图', count: '4,325' },
@@ -45,7 +46,6 @@ export const CategoryTree: React.FC = () => {
     <div className="sidebar-section">
       <div className="sidebar-section-title">
         <span>分类</span>
-        <span>^</span>
       </div>
       {categories.map((cat) => (
         <div key={cat.id}>
@@ -54,13 +54,12 @@ export const CategoryTree: React.FC = () => {
             onClick={() => setCategory(cat.id as any)}
           >
             <div className="nav-item-left">
-              <span>{cat.icon}</span>
+              <span style={{ display: 'flex', alignItems: 'center' }}>{cat.icon}</span>
               <span>{cat.name}</span>
             </div>
             <span className="nav-item-count">{cat.count}</span>
           </div>
 
-          {/* 子级分类树 */}
           {cat.children.map((sub) => (
             <div
               key={sub.name}
@@ -70,7 +69,7 @@ export const CategoryTree: React.FC = () => {
               onClick={() => setCategory(cat.id as any, sub.name)}
             >
               <div className="nav-item-left">
-                <span>📁</span>
+                <FolderIcon size={12} color="#64748b" />
                 <span>{sub.name}</span>
               </div>
               <span className="nav-item-count">{sub.count}</span>

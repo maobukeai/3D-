@@ -1,6 +1,7 @@
 import React from 'react';
 import { Model3DViewport } from '../viewports/Model3DViewport';
 import { ModelCard } from './ModelCard';
+import { BoxIcon, FilterIcon, GridIcon } from '../icons/SvgIcons';
 import { useAssetStore } from '../../stores/useAssetStore';
 import { useWorkspaceStore } from '../../stores/useWorkspaceStore';
 
@@ -10,25 +11,21 @@ export const ModelColumn: React.FC = () => {
 
   return (
     <div className="workspace-column">
-      {/* 顶部标题栏 */}
       <div className="column-header">
         <div className="column-title">
-          <span>📦</span>
+          <BoxIcon size={14} color="#3b82f6" />
           <span>3D 模型</span>
         </div>
         <div className="column-tools">
-          <button className="header-tool-btn" title="筛选">🌪</button>
-          <button className="header-tool-btn" title="视图">⊞</button>
-          <button className="header-tool-btn" title="更多">⋮</button>
+          <button className="header-tool-btn" title="筛选"><FilterIcon size={13} /></button>
+          <button className="header-tool-btn" title="视图"><GridIcon size={13} /></button>
         </div>
       </div>
 
-      {/* 上半部: Three.js 3D 渲染视口 */}
       <div className="column-viewport-container">
         <Model3DViewport />
       </div>
 
-      {/* 下半部: 面包屑与 3D 模型卡片网格 */}
       <div className="column-grid-section">
         <div className="breadcrumb-bar">
           <div>

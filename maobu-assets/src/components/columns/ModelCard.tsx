@@ -1,4 +1,5 @@
 import React from 'react';
+import { StarIcon } from '../icons/SvgIcons';
 import type { ModelAsset } from '../../types/asset';
 
 interface ModelCardProps {
@@ -15,7 +16,11 @@ export const ModelCard: React.FC<ModelCardProps> = ({ model, isSelected, onSelec
     >
       <div className="card-thumb-wrapper">
         <img className="card-thumb-img" src={model.thumbnailUrl} alt={model.name} loading="lazy" />
-        {model.isStarred && <span className="card-star-badge">★</span>}
+        {model.isStarred && (
+          <span className="card-star-badge">
+            <StarIcon size={12} color="#f59e0b" fill="#f59e0b" />
+          </span>
+        )}
       </div>
       <div className="card-meta-info">
         <div className="card-title" title={model.name}>{model.name}</div>
