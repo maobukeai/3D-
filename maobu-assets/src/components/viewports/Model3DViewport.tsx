@@ -11,15 +11,12 @@ export const Model3DViewport: React.FC = () => {
     const width = container.clientWidth || 360;
     const height = container.clientHeight || 260;
 
-    // Scene setup
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#14171d');
 
-    // Grid helper (3D 地面网格)
     const gridHelper = new THREE.GridHelper(10, 20, 0x3b82f6, 0x272b36);
     scene.add(gridHelper);
 
-    // Lighting
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
     keyLight.position.set(5, 8, 5);
     scene.add(keyLight);
@@ -31,22 +28,17 @@ export const Model3DViewport: React.FC = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambientLight);
 
-    // Camera
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.set(2.5, 2.0, 3.2);
     camera.lookAt(0, 0.5, 0);
 
-    // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
     container.appendChild(renderer.domElement);
 
-    // Demo Chair Mesh (模拟 Vintage_Chair.glb 材质与几何)
     const chairGroup = new THREE.Group();
 
-    // Seat Cushion
     const seatGeo = new THREE.BoxGeometry(1.2, 0.25, 1.2);
     const seatMat = new THREE.MeshStandardMaterial({
       color: 0x5c3a21,
@@ -57,13 +49,11 @@ export const Model3DViewport: React.FC = () => {
     seat.position.y = 0.5;
     chairGroup.add(seat);
 
-    // Backrest
     const backGeo = new THREE.BoxGeometry(1.2, 0.9, 0.2);
     const back = new THREE.Mesh(backGeo, seatMat);
     back.position.set(0, 1.0, -0.5);
     chairGroup.add(back);
 
-    // Wood Legs (4腿)
     const legGeo = new THREE.CylinderGeometry(0.05, 0.03, 0.6, 16);
     const legMat = new THREE.MeshStandardMaterial({ color: 0x2e1a0c, roughness: 0.5 });
 
@@ -81,7 +71,6 @@ export const Model3DViewport: React.FC = () => {
 
     scene.add(chairGroup);
 
-    // Animation Loop
     let animId: number;
     const animate = () => {
       chairGroup.rotation.y += 0.003;
@@ -112,10 +101,8 @@ export const Model3DViewport: React.FC = () => {
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }}>
-      {/* Three.js Canvas 挂载点 */}
       <div ref={mountRef} style={{ width: '100%', height: '100%' }} />
 
-      {/* 左侧工具工具按钮链 */}
       <div
         style={{
           position: 'absolute',
@@ -125,7 +112,6 @@ export const Model3DViewport: React.FC = () => {
           flexDirection: 'column',
           gap: 6,
           backgroundColor: 'rgba(20, 23, 29, 0.85)',
-          backdropFilter: 'blur(8px)',
           padding: 4,
           borderRadius: 6,
           border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -138,7 +124,6 @@ export const Model3DViewport: React.FC = () => {
         <button className="header-tool-btn" style={{ width: 24, height: 24, fontSize: 12 }} title="切换灯光">💡</button>
       </div>
 
-      {/* 右上角 XYZ 坐标轴 Gizmo */}
       <div
         style={{
           position: 'absolute',
@@ -150,7 +135,7 @@ export const Model3DViewport: React.FC = () => {
           backgroundColor: 'rgba(0, 0, 0, 0.4)',
           display: 'flex',
           alignItems: 'center',
-          justify-content: 'center',
+          justifyContent: 'center',
           fontSize: 10,
           color: '#3b82f6',
           fontWeight: 700,
@@ -159,7 +144,6 @@ export const Model3DViewport: React.FC = () => {
         XYZ
       </div>
 
-      {/* 底部缩放状态倍率 */}
       <div
         style={{
           position: 'absolute',
